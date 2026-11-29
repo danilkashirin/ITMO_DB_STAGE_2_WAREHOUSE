@@ -1,0 +1,102 @@
+Output: warehouse_id, code, product_id, sku, name, unit_of_measure, ifNull(toNullable(sumIf(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'), occurred_at < '2026-10-01 00:00:00.000000')), 0), ifNull(toNullable(sum(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'))), 0), ifNull(toNullable(sum(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'))), 0) − ifNull(toNullable(sumIf(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'), occurred_at < '2026-10-01 00:00:00.000000')), 0), ifNull(toNullable(sumIf(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'), occurred_at >= '2026-10-01 00:00:00.000000')), 0), ifNull(toNullable(1), 0)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: product_id ASC, warehouse_id ASC
+└──Join (JOIN FillRightFirst)
+   │  p[507] × w[10] ⟕ s[cache~5000]
+   │  Type: left | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  Cost: estimated 10.14 thousand
+   │  Selectivity: estimated (NDV) 0.0002
+   │  Output rows: estimated 5.07 thousand
+   │  Left: rows estimated 5.07 thousand
+   │  Right: rows estimated 5.00 thousand
+   │  Join conditions: product_id = product_id AND warehouse_id = arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0)))))
+   │  Input (left): product_id, warehouse_id, sku, name, unit_of_measure, code
+   │  Input (right): product_id, warehouse_id, toNullable(previous_quantity), toNullable(closing_quantity), toNullable(movement_change), toNullable(has_movement_history)
+   ├──Join (JOIN FillRightFirst)
+   │  │  p[507] × w[10]
+   │  │  Type: cross | Strictness: all | Algorithm: ConstantJoin
+   │  │  Cost: estimated 5.07 thousand
+   │  │  Selectivity: estimated (NDV) 1
+   │  │  Output rows: estimated 5.07 thousand
+   │  │  Left: rows estimated 507.00
+   │  │  Right: rows estimated 10.00
+   │  │  Input (left): product_id, sku, name, unit_of_measure
+   │  │  Input (right): warehouse_id, code
+   │  ├──Filter ((WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers)))))))))
+   │  │  │  Filter column: observed_to IS NULL
+   │  │  └──ReadFromMergeTree (warehouse_dwh.dim_product)
+   │  │        Read type: Default
+   │  │        FINAL: 1
+   │  │        Parts: 1 | Granules: 1
+   │  │        Output: product_id, sku, name, unit_of_measure, observed_to
+   │  │        Indexes:
+   │  │          PrimaryKey
+   │  │            Condition: true
+   │  │            Parts: 1/1
+   │  │            Granules: 1/1
+   │  │          Ranges: 1
+   │  └──ReadFromMergeTree (warehouse_dwh.dim_warehouse)
+   │        Read type: Default
+   │        FINAL: 1
+   │        Parts: 1 | Granules: 1
+   │        Output: warehouse_id, code
+   │        Indexes:
+   │          PrimaryKey
+   │            Condition: true
+   │            Parts: 1/1
+   │            Granules: 1/1
+   │          Ranges: 1
+   └──Aggregating
+      │  Keys: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))), product_id
+      │  Aggregates: sumIf(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'), occurred_at < '2026-10-01 00:00:00.000000'), sum(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0')), sumIf(if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = to_warehouse_id, quantity, '0') − if(arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = from_warehouse_id, quantity, '0'), occurred_at >= '2026-10-01 00:00:00.000000')
+      │  Skip merging: 0
+      └──Join (JOIN FillRightFirst)
+         │  f[984324] ⋈ p[507]
+         │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+         │  Cost: estimated 1.01 million
+         │  Selectivity: estimated (NDV) 0.002024
+         │  Output rows: estimated 1.01 million
+         │  Left: rows estimated 984.32 thousand
+         │  Right: rows estimated 507.00
+         │  Join conditions: product_key = product_key
+         │  Input (left): product_key, occurred_at, from_warehouse_id, to_warehouse_id, quantity
+         │  Input (right): product_key, product_id
+         ├──Filter ((Apply runtime join filter + (WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers))))))))))
+         │  │  Filter column: occurred_at >= '2025-01-01 00:00:00.000000' AND occurred_at < '2026-11-01 00:00:00.000000' AND RF1(product_key, product_key from warehouse_dwh.dim_product)
+         │  └──ReadFromMergeTree (warehouse_dwh.fact_movement)
+         │        Read type: Default
+         │        FINAL: 1
+         │        Parts: 31 | Granules: 142
+         │        Output: occurred_at, product_key, from_warehouse_id, to_warehouse_id, quantity
+         │        Indexes:
+         │          Min-Max
+         │            Condition: true
+         │            Parts: 31/31
+         │            Granules: 142/142
+         │          Partition
+         │            Condition: true
+         │            Parts: 31/31
+         │            Granules: 142/142
+         │          PrimaryKey
+         │            Keys:
+         │              toDate(occurred_at)
+         │            Condition: and((toDate(occurred_at) in (-Inf, 20758]), (toDate(occurred_at) in [20089, +Inf)))
+         │            Parts: 31/31
+         │            Granules: 142/142
+         │            Search Algorithm: binary search
+         │          Ranges: 31
+         └──BuildRuntimeFilter (Build runtime join filter on product_key)
+            │  Filter id: RF1
+            │  Source table: warehouse_dwh.dim_product
+            └──ReadFromMergeTree (warehouse_dwh.dim_product)
+                  Read type: Default
+                  FINAL: 1
+                  Parts: 1 | Granules: 1
+                  Output: product_key, product_id
+                  Indexes:
+                    PrimaryKey
+                      Condition: true
+                      Parts: 1/1
+                      Granules: 1/1
+                    Ranges: 1

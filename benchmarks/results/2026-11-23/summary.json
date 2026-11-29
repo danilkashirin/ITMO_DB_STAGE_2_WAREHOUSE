@@ -1,0 +1,169 @@
+{
+  "summary": [
+    {
+      "variant": "08_clickhouse_facts",
+      "task": "08",
+      "n": 24,
+      "median_ms": 887.292479,
+      "mean_ms": 883.822927125,
+      "stdev_ms": 274.662096567992,
+      "cv_pct": 31.07659782728699,
+      "q25_ms": 627.8765735000001,
+      "q75_ms": 1034.31951025,
+      "min_ms": 467.907209,
+      "max_ms": 1483.57275,
+      "median_ci_low_ms": 657.525,
+      "median_ci_high_ms": 989.772708
+    },
+    {
+      "variant": "08_clickhouse_mart",
+      "task": "08",
+      "n": 24,
+      "median_ms": 517.7805,
+      "mean_ms": 521.894256875,
+      "stdev_ms": 130.95742417029132,
+      "cv_pct": 25.092712258310446,
+      "q25_ms": 436.61680225000003,
+      "q75_ms": 595.3050519999999,
+      "min_ms": 278.452083,
+      "max_ms": 808.124708,
+      "median_ci_low_ms": 455.814166,
+      "median_ci_high_ms": 575.654959
+    },
+    {
+      "variant": "08_postgres",
+      "task": "08",
+      "n": 24,
+      "median_ms": 3342.5059165000002,
+      "mean_ms": 3231.943272541667,
+      "stdev_ms": 844.2176717786243,
+      "cv_pct": 26.121054752137223,
+      "q25_ms": 2697.99537475,
+      "q75_ms": 3729.764854,
+      "min_ms": 1643.27025,
+      "max_ms": 4921.747834,
+      "median_ci_low_ms": 2868.723792,
+      "median_ci_high_ms": 3594.071583
+    },
+    {
+      "variant": "09_clickhouse_facts",
+      "task": "09",
+      "n": 24,
+      "median_ms": 502.997771,
+      "mean_ms": 506.99443041666666,
+      "stdev_ms": 213.92700244765174,
+      "cv_pct": 42.19513856825581,
+      "q25_ms": 332.35832325,
+      "q75_ms": 643.192916,
+      "min_ms": 189.405333,
+      "max_ms": 1057.3245,
+      "median_ci_low_ms": 346.59349999999995,
+      "median_ci_high_ms": 634.871208
+    },
+    {
+      "variant": "09_postgres",
+      "task": "09",
+      "n": 24,
+      "median_ms": 753.2503955,
+      "mean_ms": 825.5617361249999,
+      "stdev_ms": 318.79495403528,
+      "cv_pct": 38.61551960143301,
+      "q25_ms": 666.92325025,
+      "q75_ms": 899.5377085,
+      "min_ms": 474.589833,
+      "max_ms": 1845.218167,
+      "median_ci_low_ms": 690.713042,
+      "median_ci_high_ms": 824.695833
+    },
+    {
+      "variant": "11_clickhouse_facts",
+      "task": "11",
+      "n": 24,
+      "median_ms": 971.7060624999999,
+      "mean_ms": 1010.5588802083333,
+      "stdev_ms": 228.38779530639232,
+      "cv_pct": 22.600147282789568,
+      "q25_ms": 858.7973335,
+      "q75_ms": 1173.730833,
+      "min_ms": 676.943667,
+      "max_ms": 1593.801708,
+      "median_ci_low_ms": 868.794833,
+      "median_ci_high_ms": 1083.4413749999999
+    },
+    {
+      "variant": "11_clickhouse_mart",
+      "task": "11",
+      "n": 24,
+      "median_ms": 345.29397900000004,
+      "mean_ms": 341.79013541666666,
+      "stdev_ms": 79.29595953813656,
+      "cv_pct": 23.20018962556339,
+      "q25_ms": 286.37735475,
+      "q75_ms": 380.93201075,
+      "min_ms": 202.658416,
+      "max_ms": 513.037,
+      "median_ci_low_ms": 289.252166,
+      "median_ci_high_ms": 373.849167
+    },
+    {
+      "variant": "11_postgres",
+      "task": "11",
+      "n": 24,
+      "median_ms": 3358.138833,
+      "mean_ms": 3500.543083375,
+      "stdev_ms": 778.8088089403333,
+      "cv_pct": 22.248228071784094,
+      "q25_ms": 3087.2819170000002,
+      "q75_ms": 4035.50660425,
+      "min_ms": 1966.269083,
+      "max_ms": 5066.979084,
+      "median_ci_low_ms": 3234.905709,
+      "median_ci_high_ms": 3779.004334
+    }
+  ],
+  "speedups": [
+    {
+      "task": "08",
+      "baseline": "08_postgres",
+      "variant": "08_clickhouse_facts",
+      "speedup": 3.767084693727017,
+      "ci_low": 3.0887720043611675,
+      "ci_high": 4.708077662841975
+    },
+    {
+      "task": "08",
+      "baseline": "08_postgres",
+      "variant": "08_clickhouse_mart",
+      "speedup": 6.455449590125546,
+      "ci_low": 5.534384538245456,
+      "ci_high": 7.373788225985854
+    },
+    {
+      "task": "09",
+      "baseline": "09_postgres",
+      "variant": "09_clickhouse_facts",
+      "speedup": 1.4975223329568192,
+      "ci_low": 1.1792767144919385,
+      "ci_high": 2.2078436368084664
+    },
+    {
+      "task": "11",
+      "baseline": "11_postgres",
+      "variant": "11_clickhouse_facts",
+      "speedup": 3.455920429641243,
+      "ci_low": 3.182672026196201,
+      "ci_high": 4.077799653316561
+    },
+    {
+      "task": "11",
+      "baseline": "11_postgres",
+      "variant": "11_clickhouse_mart",
+      "speedup": 9.725448566249108,
+      "ci_low": 8.832200910679994,
+      "ci_high": 12.501016906361079
+    }
+  ],
+  "bootstrap_resamples": 5000,
+  "confidence": 0.95,
+  "seed": 42
+}

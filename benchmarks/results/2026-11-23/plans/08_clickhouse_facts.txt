@@ -1,0 +1,130 @@
+Output: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))), code, product_id, sku, name, unit_of_measure, sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT'), sumIf(quantity, movement_type = 'SHIPMENT'), count(), denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC), denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY count() DESC), round(100. * toFloat64(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) / nullIf(toFloat64(sum(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))))), 0), 2), round(100. * toFloat64(sum(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) / nullIf(toFloat64(sum(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))))), 0), 2)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ASC, denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC) ASC, product_id ASC
+└──Join (JOIN FillRightFirst)
+   │  r[no_stats~?] ⋈ w[10] ⋈ p[507]
+   │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  Cost: estimated 2.03
+   │  Selectivity: estimated (NDV) 0.002024
+   │  Output rows: estimated no stats
+   │  Left: rows estimated no stats
+   │  Right: rows estimated 507.00
+   │  Join conditions: product_id = product_id
+   │  Input (left): product_id, warehouse_id, revenue, sold_quantity, operation_count, revenue_rank, activity_rank, warehouse_revenue, cumulative_revenue, code
+   │  Input (right): product_id, sku, name, unit_of_measure
+   ├──Join (JOIN FillRightFirst)
+   │  │  r[no_stats~?] ⋈ w[10]
+   │  │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  │  Cost: estimated 1.00
+   │  │  Selectivity: estimated (NDV) 0.1
+   │  │  Output rows: estimated no stats
+   │  │  Left: rows estimated no stats
+   │  │  Right: rows estimated 10.00
+   │  │  Join conditions: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) = warehouse_id
+   │  │  Input (left): warehouse_id, product_id, revenue, sold_quantity, operation_count, revenue_rank, activity_rank, warehouse_revenue, cumulative_revenue
+   │  │  Input (right): warehouse_id, code
+   │  ├──Filter (((((Apply runtime join filter + Post Join Actions) + Left Pre Join Actions) + Apply runtime join filter) + (WHERE + (Change column names to column identifiers + (Project names + Projection)))))
+   │  │  │  Filter column: (denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC) <= 10 OR denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY count() DESC) <= 10) AND RF1(product_id, product_id from warehouse_dwh.dim_product)
+   │  │  └──Window (Window step for window 'PARTITION BY warehouse_id')
+   │  │     │  Window: (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))))
+   │  │     │  Functions: sum(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))))
+   │  │     └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY revenue DESC')
+   │  │        │  Window: (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC)
+   │  │        │  Functions: denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC)
+   │  │        └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY revenue DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW')
+   │  │           │  Window: (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC, product_id ASC)
+   │  │           │  Functions: sum(sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT')) OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+   │  │           └──Sorting (Sorting for window 'PARTITION BY warehouse_id ORDER BY revenue DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW')
+   │  │              │  Sort description: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ASC, sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT') DESC, product_id ASC
+   │  │              │  Skip scatter by partition: 1
+   │  │              └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY operation_count DESC')
+   │  │                 │  Window: (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY count() DESC)
+   │  │                 │  Functions: denseRank() OVER (PARTITION BY arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ORDER BY count() DESC)
+   │  │                 └──Sorting (Sorting for window 'PARTITION BY warehouse_id ORDER BY operation_count DESC')
+   │  │                    │  Sort description: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))) ASC, count() DESC
+   │  │                    └──Aggregating
+   │  │                       │  Keys: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))), product_id
+   │  │                       │  Aggregates: sumIf(round(toDecimal128(quantity, 3) * toDecimal128(ifNull(unit_price, 0), 2), 2), movement_type = 'SHIPMENT'), sumIf(quantity, movement_type = 'SHIPMENT'), count()
+   │  │                       │  Skip merging: 0
+   │  │                       └──Filter ((((((((Apply runtime join filter + Post Join Actions) + Left Pre Join Actions) + Apply runtime join filter) + (WHERE + (Change column names to column identifiers + (Project names + Projection)))) + (Before WINDOW + (Change column names to column identifiers + (Project names + Projection)))) + (Before GROUP BY + (Change column names to column identifiers + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + )))))))) + Post Join Actions))
+   │  │                          │  Filter column: RF2(arrayJoin(arrayDistinct(arrayFilter(x UInt64 -> greater(x, 0_UInt8), array(ifNull(from_warehouse_id, 0_UInt8), ifNull(to_warehouse_id, 0_UInt8))))), warehouse_id from warehouse_dwh.dim_warehouse)
+   │  │                          └──Join (JOIN FillRightFirst)
+   │  │                             │  f[984324] ⋈ p[507]
+   │  │                             │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  │                             │  Cost: estimated 1.01 million
+   │  │                             │  Selectivity: estimated (NDV) 0.002024
+   │  │                             │  Output rows: estimated 1.01 million
+   │  │                             │  Left: rows estimated 984.32 thousand
+   │  │                             │  Right: rows estimated 507.00
+   │  │                             │  Join conditions: product_key = product_key
+   │  │                             │  Input (left): product_key, movement_type, from_warehouse_id, to_warehouse_id, quantity, unit_price
+   │  │                             │  Input (right): product_key, product_id
+   │  │                             ├──Filter ((Apply runtime join filter + (WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers))))))))))
+   │  │                             │  │  Filter column: occurred_at >= '2025-01-01 00:00:00.000000' AND occurred_at < '2026-11-01 00:00:00.000000' AND RF3(product_key, product_key from warehouse_dwh.dim_product)
+   │  │                             │  └──ReadFromMergeTree (warehouse_dwh.fact_movement)
+   │  │                             │        Read type: Default
+   │  │                             │        FINAL: 1
+   │  │                             │        Parts: 31 | Granules: 142
+   │  │                             │        Output: occurred_at, product_key, movement_type, from_warehouse_id, to_warehouse_id, quantity, unit_price
+   │  │                             │        Indexes:
+   │  │                             │          Min-Max
+   │  │                             │            Condition: true
+   │  │                             │            Parts: 31/31
+   │  │                             │            Granules: 142/142
+   │  │                             │          Partition
+   │  │                             │            Condition: true
+   │  │                             │            Parts: 31/31
+   │  │                             │            Granules: 142/142
+   │  │                             │          PrimaryKey
+   │  │                             │            Keys:
+   │  │                             │              toDate(occurred_at)
+   │  │                             │            Condition: and((toDate(occurred_at) in (-Inf, 20758]), (toDate(occurred_at) in [20089, +Inf)))
+   │  │                             │            Parts: 31/31
+   │  │                             │            Granules: 142/142
+   │  │                             │            Search Algorithm: binary search
+   │  │                             │          Ranges: 31
+   │  │                             └──BuildRuntimeFilter (Build runtime join filter on product_key)
+   │  │                                │  Filter id: RF3
+   │  │                                │  Source table: warehouse_dwh.dim_product
+   │  │                                └──ReadFromMergeTree (warehouse_dwh.dim_product)
+   │  │                                      Read type: Default
+   │  │                                      FINAL: 1
+   │  │                                      Parts: 1 | Granules: 1
+   │  │                                      Output: product_key, product_id
+   │  │                                      Indexes:
+   │  │                                        PrimaryKey
+   │  │                                          Condition: true
+   │  │                                          Parts: 1/1
+   │  │                                          Granules: 1/1
+   │  │                                        Ranges: 1
+   │  └──BuildRuntimeFilter (Build runtime join filter on warehouse_id)
+   │     │  Filter id: RF2
+   │     │  Source table: warehouse_dwh.dim_warehouse
+   │     └──ReadFromMergeTree (warehouse_dwh.dim_warehouse)
+   │           Read type: Default
+   │           FINAL: 1
+   │           Parts: 1 | Granules: 1
+   │           Output: arrayJoin(arrayDistinct(arrayFilter(tuple(0), array(ifNull(from_warehouse_id, 0), ifNull(to_warehouse_id, 0))))), code
+   │           Indexes:
+   │             PrimaryKey
+   │               Condition: true
+   │               Parts: 1/1
+   │               Granules: 1/1
+   │             Ranges: 1
+   └──BuildRuntimeFilter (Build runtime join filter on product_id)
+      │  Filter id: RF1
+      │  Source table: warehouse_dwh.dim_product
+      └──Filter ((WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers)))))))))
+         │  Filter column: observed_to IS NULL
+         └──ReadFromMergeTree (warehouse_dwh.dim_product)
+               Read type: Default
+               FINAL: 1
+               Parts: 1 | Granules: 1
+               Output: product_id, sku, name, unit_of_measure, observed_to
+               Indexes:
+                 PrimaryKey
+                   Condition: true
+                   Parts: 1/1
+                   Granules: 1/1
+                 Ranges: 1

@@ -1,0 +1,8 @@
+<clickhouse>
+    <profiles>
+        <default>
+            <!-- Native LZ4 framing is required by the project's JDBC driver. -->
+            <network_compression_method>LZ4</network_compression_method>
+        </default>
+    </profiles>
+</clickhouse>

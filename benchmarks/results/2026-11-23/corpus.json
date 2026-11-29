@@ -1,0 +1,10 @@
+{
+  "postgres": {
+    "rows": 998807,
+    "sha256_sum": "b7caf8bf63448a3e4d712b25f23990d3f2e0ac8f427a0436698f5034e473cafc"
+  },
+  "clickhouse": {
+    "rows": 998807,
+    "sha256_sum": "b7caf8bf63448a3e4d712b25f23990d3f2e0ac8f427a0436698f5034e473cafc"
+  }
+}

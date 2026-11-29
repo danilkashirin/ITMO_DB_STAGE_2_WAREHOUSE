@@ -1,0 +1,55 @@
+Output: toMonth('2025-01-01 00:00:00' + toIntervalHour(number)), toDayOfWeek('2025-01-01 00:00:00' + toIntervalHour(number)), toHour('2025-01-01 00:00:00' + toIntervalHour(number)), count(), sumCount(ifNull(toNullable(count()), 0)).1, sum(ifNull(toNullable(countIf(movement_type = 'RECEIPT')), 0)), sum(ifNull(toNullable(countIf(movement_type = 'SHIPMENT')), 0)), sum(ifNull(toNullable(countIf(movement_type = 'TRANSFER')), 0)), sum(ifNull(toNullable(countIf(movement_type IN ('ADJUSTMENT_IN', 'ADJUSTMENT_OUT'))), 0)), round(sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2), 3), denseRank() OVER (ORDER BY sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: denseRank() OVER (ORDER BY sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC) ASC, toMonth('2025-01-01 00:00:00' + toIntervalHour(number)) ASC, toDayOfWeek('2025-01-01 00:00:00' + toIntervalHour(number)) ASC, toHour('2025-01-01 00:00:00' + toIntervalHour(number)) ASC
+└──Window (Window step for window 'ORDER BY raw_average DESC')
+   │  Window: (ORDER BY sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC)
+   │  Functions: denseRank() OVER (ORDER BY sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC)
+   │             denseRank() OVER (ORDER BY sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC)
+   └──Sorting (Sorting for window 'ORDER BY raw_average DESC')
+      │  Sort description: sumCount(ifNull(toNullable(count()), 0)).1 / toFloat64(sumCount(ifNull(toNullable(count()), 0)).2) DESC
+      └──Aggregating
+         │  Keys: toMonth('2025-01-01 00:00:00' + toIntervalHour(number)), toDayOfWeek('2025-01-01 00:00:00' + toIntervalHour(number)), toHour('2025-01-01 00:00:00' + toIntervalHour(number))
+         │  Aggregates: count(), sumCount(ifNull(toNullable(count()), 0)), sum(ifNull(toNullable(countIf(movement_type = 'RECEIPT')), 0)), sum(ifNull(toNullable(countIf(movement_type = 'SHIPMENT')), 0)), sum(ifNull(toNullable(countIf(movement_type = 'TRANSFER')), 0)), sum(ifNull(toNullable(countIf(movement_type IN ('ADJUSTMENT_IN', 'ADJUSTMENT_OUT'))), 0))
+         │  Skip merging: 0
+         └──Join (JOIN FillRightFirst)
+            │  c ⟕ a[cache~7090]
+            │  Type: left | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+            │  Cost: estimated 0.06
+            │  Selectivity: estimated (NDV) 8.762e-06
+            │  Output rows: estimated no stats
+            │  Left: rows estimated no stats
+            │  Right: rows estimated 7.09 thousand
+            │  Join conditions: '2025-01-01 00:00:00' + toIntervalHour(number) = toStartOfHour(occurred_at)
+            │  Input (left): hour_start
+            │  Input (right): hour_start, toNullable(operations), toNullable(receipts), toNullable(shipments), toNullable(transfers), toNullable(adjustments)
+            ├──ReadFromSystemNumbers
+            │     Output: number
+            └──Aggregating
+               │  Keys: toStartOfHour(occurred_at)
+               │  Aggregates: count(), countIf(movement_type = 'RECEIPT'), countIf(movement_type = 'SHIPMENT'), countIf(movement_type = 'TRANSFER'), countIf(movement_type IN ('ADJUSTMENT_IN', 'ADJUSTMENT_OUT'))
+               │  Skip merging: 0
+               └──Filter ((WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers)))))))))
+                  │  Filter column: occurred_at >= '2025-01-01 00:00:00.000000' AND occurred_at < '2026-11-01 00:00:00.000000' AND (from_warehouse_id = 1 OR to_warehouse_id = 1)
+                  └──ReadFromMergeTree (warehouse_dwh.fact_movement)
+                        Read type: Default
+                        FINAL: 1
+                        Parts: 31 | Granules: 142
+                        Output: occurred_at, movement_type, from_warehouse_id, to_warehouse_id
+                        Indexes:
+                          Min-Max
+                            Condition: true
+                            Parts: 31/31
+                            Granules: 142/142
+                          Partition
+                            Condition: true
+                            Parts: 31/31
+                            Granules: 142/142
+                          PrimaryKey
+                            Keys:
+                              toDate(occurred_at)
+                            Condition: and((toDate(occurred_at) in (-Inf, 20758]), (toDate(occurred_at) in [20089, +Inf)))
+                            Parts: 31/31
+                            Granules: 142/142
+                            Search Algorithm: generic exclusion search
+                          Ranges: 31

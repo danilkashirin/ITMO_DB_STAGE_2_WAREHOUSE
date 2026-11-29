@@ -1,0 +1,20 @@
+{
+  "corpus_identical": true,
+  "full_results_identical": true,
+  "every_repetition_checked": true,
+  "warmup_rows": 40,
+  "measured_rows": 192,
+  "each_position_per_variant": 3,
+  "resource_restore_on_failure": true,
+  "original_limits_restored": true,
+  "sql_and_source_snapshots_match": true,
+  "business_counts": {
+    "facts": {
+      "n": 1006315,
+      "u": 1006315
+    },
+    "turnover": 958841,
+    "stock": 3455168,
+    "quarantine": 50
+  }
+}

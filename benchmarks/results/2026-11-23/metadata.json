@@ -1,0 +1,147 @@
+{
+  "run_id": "20261122T211659Z_9b49475c",
+  "status": "SUCCEEDED",
+  "started_at": "2026-11-22T21:16:59.193507+00:00",
+  "warmup": 5,
+  "repetitions": 24,
+  "seed": 42,
+  "concurrency": 1,
+  "platform": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "docker_context": "desktop-linux",
+  "docker_info": {
+    "cpus": 4,
+    "memory": 4124446720,
+    "arch": "aarch64"
+  },
+  "versions": {
+    "psycopg": "3.3.6",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "sql_sha256": {
+    "08_clickhouse_mart.sql": "8c49695c72f32bbd14bc0dddecba2b9727aec9b3d57350d1982ec7d4e345eff6",
+    "11_clickhouse_mart.sql": "ddf1c1d997a174a3ac2596e3ebcb807f1de44121c1bb00ec40a953c0a6a0fe7c",
+    "11_clickhouse_facts.sql": "56521e7c1dd0543616e2aec744f5b16db41951628df58442bd4eea1a9d561264",
+    "corpus_clickhouse.sql": "c4a1b48e1f99c89396c34ff723208773721cf3aa872227c6c484e5412d169f58",
+    "09_clickhouse_facts.sql": "686489905c49b0e44723812fe0a8ba7df058b09aaa9d8a20d78879aa052cab18",
+    "corpus_postgres.sql": "a088411c6aa4f1233109b509b7a986347f9c9de20fcc22681de74790b35e231e",
+    "08_clickhouse_facts.sql": "d6be9cef6c4e8b26497543b508466fcbd604448ca8b88633ecf8bca501478057",
+    "08_postgres.sql": "d564f3e7f550729b42dd844b2f11e1188acaf74ac119673a03c99151f2266c21",
+    "09_postgres.sql": "d736fb8a07280595ea0ad89497dbf93425dad30b245182d7920b84e017690243",
+    "11_postgres.sql": "c8bf19e9455f41d1c4db2d96258972602b3ee783212c46fabf7cb1828ebf50b8"
+  },
+  "metric": "client latency: execute + fully fetch/decode; connection setup and fingerprint checks excluded",
+  "rounding": "numeric query output normalized to 6 decimal places for equality checks",
+  "cache_mode": "warm data caches; result/condition caches and JIT compilation disabled",
+  "bootstrap_resamples": 5000,
+  "original_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 805306368,
+      "memory_swap": 1610612736,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 4294967296,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ],
+  "limits_restored": true,
+  "benchmark_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 2147483648,
+      "memory_swap": 2147483648,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 2147483648,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ],
+  "source_name": "warehouse_oltp:16384",
+  "analyzed_tables": [
+    "product_category",
+    "product",
+    "supplier",
+    "warehouse",
+    "storage_location",
+    "stock_document",
+    "stock_document_line",
+    "stock_movement",
+    "stock_balance"
+  ],
+  "postgres": [
+    "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "64MB",
+    "128MB",
+    "1",
+    "off",
+    "20373:20373:"
+  ],
+  "clickhouse": {
+    "version": "26.9.5.2"
+  },
+  "ch_settings": {
+    "max_threads": 2,
+    "max_memory_usage": 536870912,
+    "use_query_cache": 0,
+    "use_query_condition_cache": 0,
+    "compile_expressions": 0,
+    "compile_aggregate_expressions": 0,
+    "compile_sort_description": 0,
+    "join_use_nulls": 1,
+    "wait_end_of_query": 1,
+    "date_time_output_format": "iso",
+    "output_format_json_quote_64bit_integers": 0
+  },
+  "refresh_context": [
+    {
+      "batch_id": 1,
+      "as_of": "2026-11-22"
+    }
+  ],
+  "cohort": {
+    "rows": 998807,
+    "sha256_sum": "b7caf8bf63448a3e4d712b25f23990d3f2e0ac8f427a0436698f5034e473cafc"
+  },
+  "restored_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 805306368,
+      "memory_swap": 1610612736,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 4294967296,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ],
+  "finished_at": "2026-11-22T21:24:21.734908+00:00"
+}

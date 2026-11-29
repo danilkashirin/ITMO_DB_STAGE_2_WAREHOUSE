@@ -1,0 +1,63 @@
+{
+  "original_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 805306368,
+      "memory_swap": 1610612736,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 4294967296,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ],
+  "limits_restored": true,
+  "benchmark_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 2147483648,
+      "memory_swap": 2147483648,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 2147483648,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ],
+  "restored_limits": [
+    {
+      "name": "/itmo-warehouse-stage2-postgres-1",
+      "id": "d8d64e8d34a7787faa242e0e7084bdcf8f8bc41b1351499463e81dc34f7b8c51",
+      "memory": 805306368,
+      "memory_swap": 1610612736,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    },
+    {
+      "name": "/itmo-warehouse-stage2-analytics-clickhouse-1",
+      "id": "c8e3bbf53a9dcbe2289182ffc98392d33be2adabe3129b29ee0169f688cce060",
+      "memory": 2147483648,
+      "memory_swap": 4294967296,
+      "nano_cpus": 0,
+      "cpu_period": 0,
+      "cpu_quota": 0
+    }
+  ]
+}

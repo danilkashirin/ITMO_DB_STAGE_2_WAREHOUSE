@@ -1,0 +1,47 @@
+2026-11-22 21:17:00,141Z INFO run_id=20261122T211659Z_9b49475c output=benchmarks/results/2026-11-23
+2026-11-22 21:17:05,658Z INFO checking identical logical input cohort
+2026-11-22 21:17:16,311Z INFO corpus engine=postgres checked=250000
+2026-11-22 21:17:27,317Z INFO corpus engine=postgres checked=500000
+2026-11-22 21:17:38,436Z INFO corpus engine=postgres checked=750000
+2026-11-22 21:18:02,801Z INFO corpus engine=clickhouse checked=250000
+2026-11-22 21:18:10,770Z INFO corpus engine=clickhouse checked=500000
+2026-11-22 21:18:19,454Z INFO corpus engine=clickhouse checked=750000
+2026-11-22 21:18:34,375Z INFO validated variant=08_postgres rows=258
+2026-11-22 21:18:36,134Z INFO validated variant=08_clickhouse_facts rows=258
+2026-11-22 21:18:37,375Z INFO validated variant=08_clickhouse_mart rows=258
+2026-11-22 21:18:38,069Z INFO validated variant=09_postgres rows=2016
+2026-11-22 21:18:38,735Z INFO validated variant=09_clickhouse_facts rows=2016
+2026-11-22 21:18:41,738Z INFO validated variant=11_postgres rows=5070
+2026-11-22 21:18:43,139Z INFO validated variant=11_clickhouse_facts rows=5070
+2026-11-22 21:18:43,745Z INFO validated variant=11_clickhouse_mart rows=5070
+2026-11-22 21:18:43,751Z INFO capturing plans outside timed rounds
+2026-11-22 21:19:05,327Z INFO phase=warmup round=1/5 completed=8
+2026-11-22 21:19:15,093Z INFO phase=warmup round=2/5 completed=8
+2026-11-22 21:19:21,652Z INFO phase=warmup round=3/5 completed=8
+2026-11-22 21:19:27,722Z INFO phase=warmup round=4/5 completed=8
+2026-11-22 21:19:36,134Z INFO phase=warmup round=5/5 completed=8
+2026-11-22 21:19:47,599Z INFO phase=measure round=1/24 completed=8
+2026-11-22 21:19:59,260Z INFO phase=measure round=2/24 completed=8
+2026-11-22 21:20:11,328Z INFO phase=measure round=3/24 completed=8
+2026-11-22 21:20:19,249Z INFO phase=measure round=4/24 completed=8
+2026-11-22 21:20:29,904Z INFO phase=measure round=5/24 completed=8
+2026-11-22 21:20:42,709Z INFO phase=measure round=6/24 completed=8
+2026-11-22 21:20:55,239Z INFO phase=measure round=7/24 completed=8
+2026-11-22 21:21:06,575Z INFO phase=measure round=8/24 completed=8
+2026-11-22 21:21:18,803Z INFO phase=measure round=9/24 completed=8
+2026-11-22 21:21:31,292Z INFO phase=measure round=10/24 completed=8
+2026-11-22 21:21:44,413Z INFO phase=measure round=11/24 completed=8
+2026-11-22 21:21:53,021Z INFO phase=measure round=12/24 completed=8
+2026-11-22 21:22:02,047Z INFO phase=measure round=13/24 completed=8
+2026-11-22 21:22:13,169Z INFO phase=measure round=14/24 completed=8
+2026-11-22 21:22:20,346Z INFO phase=measure round=15/24 completed=8
+2026-11-22 21:22:29,743Z INFO phase=measure round=16/24 completed=8
+2026-11-22 21:22:40,323Z INFO phase=measure round=17/24 completed=8
+2026-11-22 21:22:52,992Z INFO phase=measure round=18/24 completed=8
+2026-11-22 21:23:04,287Z INFO phase=measure round=19/24 completed=8
+2026-11-22 21:23:16,736Z INFO phase=measure round=20/24 completed=8
+2026-11-22 21:23:30,035Z INFO phase=measure round=21/24 completed=8
+2026-11-22 21:23:43,321Z INFO phase=measure round=22/24 completed=8
+2026-11-22 21:23:56,341Z INFO phase=measure round=23/24 completed=8
+2026-11-22 21:24:08,415Z INFO phase=measure round=24/24 completed=8
+2026-11-22 21:24:21,736Z INFO completed variants=8 measured_repetitions=24 resources_restored=True

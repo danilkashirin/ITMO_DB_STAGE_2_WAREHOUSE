@@ -1,0 +1,24 @@
+name: itmo-warehouse-stage2
+services:
+  postgres:
+    image: postgres:18@sha256:5a5a84b19854a9ffaa54082c166ff4ec27473a361e496e5ea167f298f2da9722
+    environment:
+      POSTGRES_DB: warehouse_oltp
+      POSTGRES_USER: warehouse_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      WAREHOUSE_APP_PASSWORD: ${WAREHOUSE_APP_PASSWORD:?Set WAREHOUSE_APP_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - warehouse_postgres_data_v4:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    mem_limit: 768m
+    shm_size: 128mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse_admin -d warehouse_oltp"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  warehouse_postgres_data_v4:

@@ -1,0 +1,107 @@
+Output: warehouse_id, code, product_id, sku, name, unit_of_measure, sum(sales_amount), sum(shipment_quantity), sum(movement_count), denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC), denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(movement_count) DESC), round(100. * toFloat64(sum(sales_amount)) / nullIf(toFloat64(sum(sum(sales_amount)) OVER (PARTITION BY warehouse_id)), 0), 2), round(100. * toFloat64(sum(sum(sales_amount)) OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) / nullIf(toFloat64(sum(sum(sales_amount)) OVER (PARTITION BY warehouse_id)), 0), 2)
+
+Sorting (Sorting for ORDER BY)
+│  Sort description: warehouse_id ASC, denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC) ASC, product_id ASC
+└──Join (JOIN FillRightFirst)
+   │  r[4870] ⋈ w[10] ⋈ p[507]
+   │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  Cost: estimated 9.87 thousand
+   │  Selectivity: estimated (NDV) 0.002024
+   │  Output rows: estimated 5.00 thousand
+   │  Left: rows estimated 4.87 thousand
+   │  Right: rows estimated 507.00
+   │  Join conditions: product_id = product_id
+   │  Input (left): product_id, warehouse_id, revenue, sold_quantity, operation_count, revenue_rank, activity_rank, warehouse_revenue, cumulative_revenue, code
+   │  Input (right): product_id, sku, name, unit_of_measure
+   ├──Join (JOIN FillRightFirst)
+   │  │  r[4870] ⋈ w[10]
+   │  │  Type: inner | Strictness: all | Algorithm: SpillingHashJoin(HashJoin)
+   │  │  Cost: estimated 4.87 thousand
+   │  │  Selectivity: estimated (NDV) 0.1
+   │  │  Output rows: estimated 4.87 thousand
+   │  │  Left: rows estimated 4.87 thousand
+   │  │  Right: rows estimated 10.00
+   │  │  Join conditions: warehouse_id = warehouse_id
+   │  │  Input (left): warehouse_id, product_id, revenue, sold_quantity, operation_count, revenue_rank, activity_rank, warehouse_revenue, cumulative_revenue
+   │  │  Input (right): warehouse_id, code
+   │  ├──Filter (((((Apply runtime join filter + Post Join Actions) + Left Pre Join Actions) + Apply runtime join filter) + (WHERE + (Change column names to column identifiers + (Project names + Projection)))))
+   │  │  │  Filter column: (denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC) <= 10 OR denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(movement_count) DESC) <= 10) AND RF1(product_id, product_id from warehouse_dwh.dim_product)
+   │  │  └──Window (Window step for window 'PARTITION BY warehouse_id')
+   │  │     │  Window: (PARTITION BY warehouse_id)
+   │  │     │  Functions: sum(sum(sales_amount)) OVER (PARTITION BY warehouse_id)
+   │  │     └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY revenue DESC')
+   │  │        │  Window: (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC)
+   │  │        │  Functions: denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC)
+   │  │        └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY revenue DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW')
+   │  │           │  Window: (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC, product_id ASC)
+   │  │           │  Functions: sum(sum(sales_amount)) OVER (PARTITION BY warehouse_id ORDER BY sum(sales_amount) DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+   │  │           └──Sorting (Sorting for window 'PARTITION BY warehouse_id ORDER BY revenue DESC, product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW')
+   │  │              │  Sort description: warehouse_id ASC, sum(sales_amount) DESC, product_id ASC
+   │  │              │  Skip scatter by partition: 1
+   │  │              └──Window (Window step for window 'PARTITION BY warehouse_id ORDER BY operation_count DESC')
+   │  │                 │  Window: (PARTITION BY warehouse_id ORDER BY sum(movement_count) DESC)
+   │  │                 │  Functions: denseRank() OVER (PARTITION BY warehouse_id ORDER BY sum(movement_count) DESC)
+   │  │                 └──Sorting (Sorting for window 'PARTITION BY warehouse_id ORDER BY operation_count DESC')
+   │  │                    │  Sort description: warehouse_id ASC, sum(movement_count) DESC
+   │  │                    └──Aggregating
+   │  │                       │  Keys: warehouse_id, product_id
+   │  │                       │  Aggregates: sum(sales_amount), sum(shipment_quantity), sum(movement_count)
+   │  │                       │  Skip merging: 0
+   │  │                       └──ReadFromMergeTree (warehouse_dwh.mart_turnover_daily)
+   │  │                             Read type: Default
+   │  │                             Parts: 22 | Granules: 117
+   │  │                             Output: warehouse_id, product_id, sales_amount, shipment_quantity, movement_count
+   │  │                             Prewhere filter
+   │  │                             Prewhere filter column:  day <= '2026-10-31' AND day >= '2025-01-01'
+   │  │                             Runtime filters: RF2(warehouse_id, warehouse_id from warehouse_dwh.dim_warehouse)
+   │  │                             Indexes:
+   │  │                               Min-Max
+   │  │                                 Keys:
+   │  │                                   day
+   │  │                                 Condition: and((day in (-Inf, 20757]), (day in [20089, +Inf)))
+   │  │                                 Parts: 22/23
+   │  │                                 Granules: 117/118
+   │  │                               Partition
+   │  │                                 Keys:
+   │  │                                   toYYYYMM(day)
+   │  │                                 Condition: and((toYYYYMM(day) in (-Inf, 202610]), (toYYYYMM(day) in [202501, +Inf)))
+   │  │                                 Parts: 22/22
+   │  │                                 Granules: 117/117
+   │  │                               PrimaryKey
+   │  │                                 Keys:
+   │  │                                   day
+   │  │                                 Condition: and((day in (-Inf, 20757]), (day in [20089, +Inf)))
+   │  │                                 Parts: 22/22
+   │  │                                 Granules: 117/117
+   │  │                                 Search Algorithm: generic exclusion search
+   │  │                               Ranges: 22
+   │  └──BuildRuntimeFilter (Build runtime join filter on warehouse_id)
+   │     │  Filter id: RF2
+   │     │  Source table: warehouse_dwh.dim_warehouse
+   │     └──ReadFromMergeTree (warehouse_dwh.dim_warehouse)
+   │           Read type: Default
+   │           FINAL: 1
+   │           Parts: 1 | Granules: 1
+   │           Output: warehouse_id, code
+   │           Indexes:
+   │             PrimaryKey
+   │               Condition: true
+   │               Parts: 1/1
+   │               Granules: 1/1
+   │             Ranges: 1
+   └──BuildRuntimeFilter (Build runtime join filter on product_id)
+      │  Filter id: RF1
+      │  Source table: warehouse_dwh.dim_product
+      └──Filter ((WHERE + (Change column names to column identifiers + (Convert VIEW subquery result to VIEW table structure + (Project names + (Projection + (Change column names to column identifiers + (Project names + (Projection + Change column names to column identifiers)))))))))
+         │  Filter column: observed_to IS NULL
+         └──ReadFromMergeTree (warehouse_dwh.dim_product)
+               Read type: Default
+               FINAL: 1
+               Parts: 1 | Granules: 1
+               Output: product_id, sku, name, unit_of_measure, observed_to
+               Indexes:
+                 PrimaryKey
+                   Condition: true
+                   Parts: 1/1
+                   Granules: 1/1
+                 Ranges: 1

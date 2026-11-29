@@ -1,0 +1,9 @@
+[project]
+name = "warehouse-benchmark"
+version = "0.1.0"
+description = "Reproducible PostgreSQL and ClickHouse analytical latency comparison"
+requires-python = ">=3.13,<3.14"
+dependencies = ["psycopg[binary]==3.3.6", "matplotlib==3.11.2"]
+
+[tool.uv]
+package = false

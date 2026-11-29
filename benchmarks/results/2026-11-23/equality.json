@@ -1,0 +1,42 @@
+[
+  {
+    "variant": "08_postgres",
+    "rows": 258,
+    "sha256": "3dd6d035e7927b9a96d36a8f8a4266878f989b87472b3b8dccdafe1fa401335c"
+  },
+  {
+    "variant": "08_clickhouse_facts",
+    "rows": 258,
+    "sha256": "3dd6d035e7927b9a96d36a8f8a4266878f989b87472b3b8dccdafe1fa401335c"
+  },
+  {
+    "variant": "08_clickhouse_mart",
+    "rows": 258,
+    "sha256": "3dd6d035e7927b9a96d36a8f8a4266878f989b87472b3b8dccdafe1fa401335c"
+  },
+  {
+    "variant": "09_postgres",
+    "rows": 2016,
+    "sha256": "979f8c430ef36e4fcad155f02dd16202d2f23b2b06646eba02e36ccffd7d59b6"
+  },
+  {
+    "variant": "09_clickhouse_facts",
+    "rows": 2016,
+    "sha256": "979f8c430ef36e4fcad155f02dd16202d2f23b2b06646eba02e36ccffd7d59b6"
+  },
+  {
+    "variant": "11_postgres",
+    "rows": 5070,
+    "sha256": "67c7d7b44ff2c719c7630b40d9436b1ebd1e43da1522bfc53918de4ff8415318"
+  },
+  {
+    "variant": "11_clickhouse_facts",
+    "rows": 5070,
+    "sha256": "67c7d7b44ff2c719c7630b40d9436b1ebd1e43da1522bfc53918de4ff8415318"
+  },
+  {
+    "variant": "11_clickhouse_mart",
+    "rows": 5070,
+    "sha256": "67c7d7b44ff2c719c7630b40d9436b1ebd1e43da1522bfc53918de4ff8415318"
+  }
+]
